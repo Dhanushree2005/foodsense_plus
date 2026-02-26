@@ -1,0 +1,301 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+
+    background-image: url("blob:https://web.whatsapp.com/6d2e9044-f342-46c3-9587-33505763fff5");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+
+/* ===== WHITE CONTENT BOX STYLE ===== */
+.page-box{
+    background: rgba(255,255,255,0.85);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 40px auto;
+    width: 90%;
+}
+
+
+
+
+.container {
+    width: 80%;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.top-nav {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+.footer {
+    margin-top: 40px;
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+    font-size: 18px;
+}
+/* ==== FOOD GRID FIX ==== */
+.food-grid{
+    display:grid !important;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+/* ==== FOOD CARD ==== */
+.food-card{
+    background:white;
+    border-radius:25px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.food-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:20px;
+}
+.recommend-box {
+    margin-top: 40px;
+    padding: 30px;
+    width: 80%;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.rec-title {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.rec-title small {
+    font-size: 18px;
+    color: #666;
+}
+
+.meal-buttons button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#ffb6b9,#fae3d9);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.apply-btn {
+    margin-top: 20px;
+    padding: 14px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    background: #6bcf9a;
+    color: white;
+    cursor: pointer;
+}
+
+.food-result {
+    margin-top: 30px;
+    min-height: 200px;
+    padding: 25px;
+    background: #f9fff9;
+    border-radius: 20px;
+    font-size: 20px;
+}
+
+.food-result ul {
+    list-style: none;
+    padding: 0;
+}
+
+.food-result li {
+    padding: 8px 0;
+}
+
+.hint-text {
+    color: #999;
+}
+
+.nutrition-wrapper{
+    width: 90%;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.nutrition-title{
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #5e35b1;
+}
+
+/* CARD LAYOUT */
+.nutrition-cards{
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* CARD STYLE */
+.nutri-card{
+    width: 240px;
+    padding: 30px 20px;
+    border-radius: 25px;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.nutri-card:hover{
+    transform: translateY(-10px) scale(1.05);
+}
+
+.nutri-card h3{
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.nutri-card p{
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+.nutri-card strong{
+    display: block;
+    margin-top: 15px;
+    font-size: 22px;
+}
+.pay-btn{
+    display:block;
+    width:80%;
+    margin:10px auto;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+.pay-btn:hover{
+    transform:scale(1.05);
+}
+
+
+/* COLORS */
+.protein{ background: linear-gradient(135deg,#ff5252,#ff8a80); }
+.carbs{ background: linear-gradient(135deg,#ffa000,#ffca28); }
+.fiber{ background: linear-gradient(135deg,#2e7d32,#66bb6a); }
+.fats{ background: linear-gradient(135deg,#6a1b9a,#9575cd); }
+/* BACKGROUND */
+.flower-bg{
+    min-height:100vh;
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(120deg,#ff9a9e,#fad0c4,#fbc2eb,#a1c4fd,#c2e9fb);
+    background-size:300% 300%;
+    animation:bgMove 10s ease infinite;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* Background animation */
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* TITLE */
+.title{
+    margin-top:30px;
+    font-size:40px;
+    animation:titleJump 2s infinite;
+    text-align:center;
+    color:#333;
+}
+@keyframes titleJump{50%{transform:translateY(-8px);}}
+
+/* CARD */
+.card{
+    width:90%;
+    max-width:500px;
+    padding:35px;
+    background:#fff;
+    border-radius:30px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.15);
+    animation:cardJump 1.8s infinite;
+    text-align:center;
+}
+@keyframes cardJump{50%{transform:translateY(-10px);}}
+
+/* FOOD LIST */
+.card li{
+    list-style:none;
+    margin:12px 0;
+    padding:16px;
+    border-radius:20px;
+    font-weight:600;
+    font-size:18px;
+    background:linear-gradient(135deg,#ffe259,#ffa751);
+    transition:0.3s;
+}
+.card li:nth-child(2){background:linear-gradient(135deg,#ff758c,#ff7eb3);color:white;}
+.card li:nth-child(3){background:linear-gradient(135deg,#43e97b,#38f9d7);}
+.card li:nth-child(4){background:linear-gradient(135deg,#667eea,#764ba2);color:white;}
+.card li:hover{transform:scale(1.05) translateY(-5px);}
+
+/* TIPS */
+.tip-title{
+    margin:50px 0 20px;
+    font-size:30px;
+    animation:fadeIn 2s;
+    text-align:center;
+}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+.tips-container{
+    width:90%;
+    max-width:1000px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-bottom:50px;
+    justify-items:center;
+}
+
+.tip-card{
+    width:100%;
+    padding:20px;
+    border-radius:25px;
+    font-weight:600;
+    font-size:17px;
+    background:linear-gradient(135deg,#fdfbfb,#ebedee);
+    box-shadow:0 18px 35px rgba(0,0,0,0.12);
+    animation:tipFloat 3s ease-in-out infinite;
+    transition:0.3s;
+    text-align:center;
+}
+@keyframes tipFloat{50%{transform:translateY(-8px);}}
+.tip-card:hover{
+    background:linear-gradient(135deg,#a1c4fd,#c2e9fb);
+    transform:scale(1.05);
+}
+
+

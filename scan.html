@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Scan Food | FoodSense+</title>
+
+<style>
+body{
+    font-family:Segoe UI;
+    background:#fff0f5;
+    text-align:center;
+}
+.box{
+    background:white;
+    width:350px;
+    margin:60px auto;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+input{
+    width:100%;
+    padding:12px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    margin-bottom:15px;
+}
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    background:#ff4081;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+.food{
+    margin-top:20px;
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:15px;
+}
+</style>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+<script>
+const firebaseConfig = {
+  // 🔥 PASTE YOUR FIREBASE CONFIG HERE
+};
+
+const app = firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+function scanFood(){
+    const barcode = document.getElementById("barcode").value;
+    const result = document.getElementById("result");
+    result.innerHTML = "🔍 Scanning...";
+
+    db.collection("foods")
+      .where("barcode","==",barcode)
+      .get()
+      .then(snapshot=>{
+        if(snapshot.empty){
+            result.innerHTML="❌ No food found";
+        }else{
+            snapshot.forEach(doc=>{
+                const f = doc.data();
+                result.innerHTML = `
+                <div class="food">
+                    <h3>${f.name}</h3>
+                    <p>🔥 Calories: ${f.calories}</p>
+                    <p>💪 Protein: ${f.protein} g</p>
+                    <p>🌿 Fiber: ${f.fiber} g</p>
+                    <p>💰 Price: ₹${f.price}</p>
+                </div>`;
+            });
+        }
+      });
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>📦 Scan Food</h2>
+
+<input id="barcode" placeholder="Enter barcode">
+<button onclick="scanFood()">Scan</button>
+
+<div id="result"></div>
+</div>
+
+</body>
+</html>
